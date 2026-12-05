@@ -14,7 +14,8 @@ import {
 	TableRow,
 } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import type { ResolvedRecords } from '@/lib/dns/types';
+import { parseSrvData, sortSrvRecords, srvServiceDescription } from '@/lib/dns/srv';
+import type { RawRecord, RecordType, ResolvedRecords } from '@/lib/dns/types';
 import { RECORD_TYPES } from '@/lib/dns/types';
 import type { IpCountry } from '@/lib/ip';
 
@@ -29,6 +30,33 @@ function formatTtl(ttl: number): string {
 	if (ttl < 86_400) return `${Math.round(ttl / 3600)}h`;
 	return `${Math.round(ttl / 86_400)}d`;
 }
+
+function sortRecords(type: RecordType, records: RawRecord[]): RawRecord[] {
+	if (type === 'SRV') return sortSrvRecords(records);
+	return [...records].sort((a, b) => naturalCompare(a.data, b.data));
+}
+
+const SrvValue: FC<{ data: string }> = ({ data }) => {
+	const srv = parseSrvData(data);
+	if (!srv) return <span className="break-all">{data}</span>;
+
+	// A lone "." target means the service is explicitly not offered (RFC 2782).
+	if (srv.target === '.') {
+		return <span className="text-muted-foreground">Service not available</span>;
+	}
+
+	return (
+		<span className="flex flex-col gap-0.5">
+			<span className="break-all">
+				{srv.target.replace(/\.$/, '')}
+				<span className="text-muted-foreground">:{srv.port}</span>
+			</span>
+			<span className="text-muted-foreground text-[11px]">
+				priority {srv.priority} · weight {srv.weight}
+			</span>
+		</span>
+	);
+};
 
 const DnsTable: FC<DnsTableProps> = ({ records, ipCountries }) => {
 	const sections = RECORD_TYPES.filter(type => records[type].length > 0);
@@ -53,7 +81,7 @@ const DnsTable: FC<DnsTableProps> = ({ records, ipCountries }) => {
 				</TableHeader>
 				<TableBody>
 					{sections.map(type => {
-						const items = [...records[type]].sort((a, b) => naturalCompare(a.data, b.data));
+						const items = sortRecords(type, records[type]);
 						return (
 							<Fragment key={type}>
 								<TableRow className="hover:bg-transparent">
@@ -72,6 +100,11 @@ const DnsTable: FC<DnsTableProps> = ({ records, ipCountries }) => {
 									<TableRow key={`${type}-${record.name}-${record.data}-${index}`}>
 										<TableCell className="text-muted-foreground pl-5 font-mono text-xs whitespace-nowrap">
 											{record.name}
+											{type === 'SRV' && srvServiceDescription(record.name) ? (
+												<span className="mt-0.5 block font-sans text-[11px]">
+													{srvServiceDescription(record.name)}
+												</span>
+											) : null}
 										</TableCell>
 										<TableCell className="font-mono text-xs whitespace-normal">
 											<div className="group flex items-center gap-2">
@@ -81,6 +114,8 @@ const DnsTable: FC<DnsTableProps> = ({ records, ipCountries }) => {
 														country={ipCountries?.[record.data]}
 														className="break-all"
 													/>
+												) : type === 'SRV' ? (
+													<SrvValue data={record.data} />
 												) : record.raw ? (
 													<Tooltip>
 														<TooltipTrigger asChild>

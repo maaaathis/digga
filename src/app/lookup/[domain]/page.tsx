@@ -15,9 +15,10 @@ import {
 	RegistrantWidget,
 	StatusWidget,
 } from '@/components/lookup/registration-widgets';
+import SrvSummaryWidget from '@/components/lookup/srv-summary-widget';
 import TakeoverBanner from '@/components/lookup/takeover-banner';
 import { logDomainLookup } from '@/lib/bigquery';
-import { resolveRecordType } from '@/lib/dns/doh';
+import { resolveRecordType, resolveSrvRecords } from '@/lib/dns/doh';
 import {
 	getBaseDomain,
 	getTLD,
@@ -135,6 +136,7 @@ const OverviewPage: FC<Props> = async ({ params }) => {
 	const aaaaPromise = started(resolveRecordType('cloudflare', domain, 'AAAA'));
 	const mxPromise = started(resolveRecordType('cloudflare', domain, 'MX'));
 	const nsPromise = started(resolveRecordType('cloudflare', domain, 'NS'));
+	const srvPromise = started(resolveSrvRecords('cloudflare', domain));
 	const emailPromise = started(analyzeEmailEssentials(domain));
 	const ipOrgMapPromise = started(
 		Promise.all([aPromise, aaaaPromise]).then(([a, aaaa]) =>
@@ -156,14 +158,16 @@ const OverviewPage: FC<Props> = async ({ params }) => {
 		return <DomainReserved domain={base} />;
 	}
 
-	const [registration, aRecords, aaaaRecords, mxRecords, nsRecords, email] = await Promise.all([
-		registrationPromise,
-		aPromise,
-		aaaaPromise,
-		mxPromise,
-		nsPromise,
-		emailPromise,
-	]);
+	const [registration, aRecords, aaaaRecords, mxRecords, nsRecords, srvRecords, email] =
+		await Promise.all([
+			registrationPromise,
+			aPromise,
+			aaaaPromise,
+			mxPromise,
+			nsPromise,
+			srvPromise,
+			emailPromise,
+		]);
 
 	const resolvedIps = [
 		...aRecords.map(record => record.data),
@@ -273,6 +277,7 @@ const OverviewPage: FC<Props> = async ({ params }) => {
 				</div>
 
 				<div className="space-y-10">
+					<SrvSummaryWidget domain={domain} records={srvRecords} />
 					{registration ? (
 						<>
 							<RegistrantWidget registration={registration} />

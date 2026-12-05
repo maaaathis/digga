@@ -1,6 +1,7 @@
 import { isValidLookupDomain } from '@/lib/domain-core';
 
 import { formatCaaData } from './caa';
+import { SRV_SERVICES } from './srv';
 import {
 	type DnsLookup,
 	type DoHResponse,
@@ -97,6 +98,41 @@ export async function resolveRecordType(
 	return (await queryRecordType(resolver, domain, type, options)).records;
 }
 
+/**
+ * SRV records sit under `_service._proto.<domain>`, so the apex alone almost
+ * never has any. Probes the apex plus every well known service name. A name
+ * that does not exist answers NXDOMAIN, which is a normal empty result.
+ */
+async function querySrvRecords(
+	resolver: ResolverId,
+	domain: string,
+	options: FetchOptions = {},
+): Promise<TypeResult> {
+	const names = domain.startsWith('_')
+		? [domain]
+		: [domain, ...SRV_SERVICES.map(service => `${service.label}.${domain}`)];
+
+	const results = await Promise.all(
+		names.map(name => queryRecordType(resolver, name, 'SRV', options)),
+	);
+
+	const records = results.flatMap(result => result.records);
+	const failed = results.filter(result => result.error).length;
+	if (failed === 0) return { records, error: null };
+	if (failed === names.length) return { records, error: results[0].error };
+	return { records, error: `${failed} of ${names.length} names failed` };
+}
+
+/** SRV records of the apex and all well known service names; failed lookups read as empty. */
+export async function resolveSrvRecords(
+	resolver: ResolverId,
+	domain: string,
+	options: FetchOptions = {},
+): Promise<RawRecord[]> {
+	if (!isValidLookupDomain(domain)) return [];
+	return (await querySrvRecords(resolver, domain, options)).records;
+}
+
 export async function resolveAllRecords(
 	resolver: ResolverId,
 	domain: string,
@@ -105,7 +141,11 @@ export async function resolveAllRecords(
 	if (!isValidLookupDomain(domain)) return { records: EMPTY_RECORDS, failures: {} };
 
 	const results = await Promise.all(
-		RECORD_TYPES.map(type => queryRecordType(resolver, domain, type, options)),
+		RECORD_TYPES.map(type =>
+			type === 'SRV'
+				? querySrvRecords(resolver, domain, options)
+				: queryRecordType(resolver, domain, type, options),
+		),
 	);
 
 	const records = {} as ResolvedRecords;
