@@ -19,7 +19,8 @@
 	},
 	"packageManager": "pnpm@12.24.0",
 	"dependencies": {
-		"@zufence/browser": "^0.0.2",
+		"@zufence/browser": "^0.0.4",
+		"@zufence/node": "^0.0.4",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"dataloader": "^2.2.3",

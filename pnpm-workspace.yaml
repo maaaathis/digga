@@ -3,4 +3,5 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@zufence/browser@0.0.2'
+  - '@zufence/browser@0.0.4'
+  - '@zufence/node@0.0.4'

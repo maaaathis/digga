@@ -1,14 +1,14 @@
 'use client';
 
 import { AlertTriangle, Layers, Loader2, Play, ShieldCheck } from 'lucide-react';
-import { type FC, useState, useTransition } from 'react';
+import { type FC, useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
+import { ZufenceCaptcha, type ZufenceCaptchaHandle } from '@zufence/browser/react';
 
 import { type SubdomainScanResult, scanSubdomains } from '@/app/lookup/[domain]/subdomains/actions';
 import StateNotice from '@/components/lookup/state-notice';
 import SubdomainResults from '@/components/lookup/subdomain-results';
 import TurnstileWidget from '@/components/turnstile-widget';
-import ZufenceCaptcha from '@/components/zufence-captcha';
 import { Button } from '@/components/ui/button';
 import { trackEvent } from '@/lib/analytics';
 import type { SubfinderIncompleteReason } from '@/lib/subdomains';
@@ -26,15 +26,16 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 	const [pending, startTransition] = useTransition();
 	const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 	const [captchaReset, setCaptchaReset] = useState(0);
+	const zufenceRef = useRef<ZufenceCaptchaHandle>(null);
 
 	const captchaRequired = Boolean(ZUFENCE_SITE_KEY || TURNSTILE_SITE_KEY);
 
 	const captcha = ZUFENCE_SITE_KEY ? (
 		<ZufenceCaptcha
+			ref={zufenceRef}
 			siteKey={ZUFENCE_SITE_KEY}
 			onVerify={setCaptchaToken}
 			onExpire={() => setCaptchaToken(null)}
-			resetSignal={captchaReset}
 		/>
 	) : TURNSTILE_SITE_KEY ? (
 		<TurnstileWidget
@@ -60,6 +61,7 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 			setResult(next);
 			if (captchaRequired) {
 				setCaptchaToken(null);
+				zufenceRef.current?.reset();
 				setCaptchaReset(value => value + 1);
 			}
 			if (next.kind === 'ok' && next.incomplete && next.subdomains.length > 0) {
