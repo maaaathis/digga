@@ -2,3 +2,5 @@ allowBuilds:
   msw: false
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@zufence/browser@0.0.1'

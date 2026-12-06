@@ -175,6 +175,9 @@ importers:
 
   .:
     dependencies:
+      '@zufence/browser':
+        specifier: ^0.0.1
+        version: 0.0.1
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1965,6 +1968,9 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
+
+  '@zufence/browser@0.0.1':
+    resolution: {integrity: sha512-tq/WJuDKByWCUljCtWgH859TaLZq5gpukoCZR8EojwTGhCpxC+C+BCxdkHg1HLeZMHrkEVRAqoPi1TK/xdLrBQ==}
 
   ajv-formats@2.1.1:
     resolution: {integrity: sha512-Wx0Kx52hxE7C18hkMEggYlEifqWZtYaRgouJor+WMdPnQyEK13vgEWyVNup7SoeeoLMsr4kf5h6dOW11I15MUA==}
@@ -4744,6 +4750,8 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
+
+  '@zufence/browser@0.0.1': {}
 
   ajv-formats@2.1.1:
     dependencies:

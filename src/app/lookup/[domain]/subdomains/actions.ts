@@ -7,6 +7,7 @@ import { isValidLookupDomain, normalizeDomain } from '@/lib/domain';
 import { consumeToken, ipFromHeaders, sweepBuckets } from '@/lib/rate-limit';
 import { runSubfinder, type SubfinderIncompleteReason } from '@/lib/subdomains';
 import { verifyTurnstile } from '@/lib/turnstile';
+import { isZufenceEnabled, verifyZufence } from '@/lib/zufence';
 
 export type SubdomainScanResult =
 	| {
@@ -44,7 +45,9 @@ export async function scanSubdomains(
 		return { kind: 'rate-limited', retryAfterMs: limit.retryAfterMs };
 	}
 
-	const verification = await verifyTurnstile(captchaToken, ip);
+	const verification = isZufenceEnabled()
+		? await verifyZufence(captchaToken)
+		: await verifyTurnstile(captchaToken, ip);
 	if (!verification.ok) {
 		return { kind: 'captcha-failed' };
 	}

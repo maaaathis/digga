@@ -8,6 +8,7 @@ import { type SubdomainScanResult, scanSubdomains } from '@/app/lookup/[domain]/
 import StateNotice from '@/components/lookup/state-notice';
 import SubdomainResults from '@/components/lookup/subdomain-results';
 import TurnstileWidget from '@/components/turnstile-widget';
+import ZufenceCaptcha from '@/components/zufence-captcha';
 import { Button } from '@/components/ui/button';
 import { trackEvent } from '@/lib/analytics';
 import type { SubfinderIncompleteReason } from '@/lib/subdomains';
@@ -18,6 +19,7 @@ type SubdomainScannerProps = {
 };
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const ZUFENCE_SITE_KEY = process.env.NEXT_PUBLIC_ZUFENCE_SITE_KEY;
 
 const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 	const [result, setResult] = useState<SubdomainScanResult | null>(null);
@@ -25,7 +27,23 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 	const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 	const [captchaReset, setCaptchaReset] = useState(0);
 
-	const captchaRequired = Boolean(TURNSTILE_SITE_KEY);
+	const captchaRequired = Boolean(ZUFENCE_SITE_KEY || TURNSTILE_SITE_KEY);
+
+	const captcha = ZUFENCE_SITE_KEY ? (
+		<ZufenceCaptcha
+			siteKey={ZUFENCE_SITE_KEY}
+			onVerify={setCaptchaToken}
+			onExpire={() => setCaptchaToken(null)}
+			resetSignal={captchaReset}
+		/>
+	) : TURNSTILE_SITE_KEY ? (
+		<TurnstileWidget
+			siteKey={TURNSTILE_SITE_KEY}
+			onVerify={setCaptchaToken}
+			onExpire={() => setCaptchaToken(null)}
+			resetSignal={captchaReset}
+		/>
+	) : null;
 
 	const onScan = () => {
 		if (captchaRequired && !captchaToken) {
@@ -95,16 +113,7 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 					</div>
 				) : null}
 				<SubdomainResults domain={domain} subdomains={result.subdomains} tookMs={result.tookMs} />
-				{captchaRequired && TURNSTILE_SITE_KEY ? (
-					<div className="hidden">
-						<TurnstileWidget
-							siteKey={TURNSTILE_SITE_KEY}
-							onVerify={setCaptchaToken}
-							onExpire={() => setCaptchaToken(null)}
-							resetSignal={captchaReset}
-						/>
-					</div>
-				) : null}
+				{captcha ? <div className="hidden">{captcha}</div> : null}
 			</div>
 		);
 	}
@@ -126,14 +135,9 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 				Run scan
 			</Button>
 
-			{captchaRequired && TURNSTILE_SITE_KEY ? (
+			{captcha ? (
 				<div className="flex flex-col items-center gap-2">
-					<TurnstileWidget
-						siteKey={TURNSTILE_SITE_KEY}
-						onVerify={setCaptchaToken}
-						onExpire={() => setCaptchaToken(null)}
-						resetSignal={captchaReset}
-					/>
+					{captcha}
 					<p className="text-muted-foreground flex items-center gap-1.5 text-xs">
 						<ShieldCheck className="size-3.5" />A quick human check keeps the scanner free for
 						everyone.
