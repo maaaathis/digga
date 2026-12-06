@@ -26,6 +26,11 @@ const PROVIDERS: ProviderRule[] = [
 	{ name: 'Vercel', domain: 'vercel.com', match: ['vercel'] },
 	{ name: 'Akamai', domain: 'akamai.com', match: ['akamai', 'linode'] },
 	{ name: 'Fastly', domain: 'fastly.com', match: ['fastly'] },
+	{
+		name: 'Myra Security',
+		domain: 'myrasecurity.com',
+		match: ['myra security', 'myrasec', 'soprado'],
+	},
 	{ name: 'Oracle Cloud', domain: 'oracle.com', match: ['oracle'] },
 	{ name: 'Strato', domain: 'strato.de', match: ['strato'] },
 	{ name: 'Host Europe', domain: 'hosteurope.de', match: ['host europe', 'hosteurope'] },

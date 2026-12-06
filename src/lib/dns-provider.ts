@@ -70,6 +70,7 @@ const PROVIDERS: ProviderRule[] = [
 	},
 	{ name: 'IBM NS1 Connect', domain: 'ns1.com', match: ['nsone.net'] },
 	{ name: 'Akamai', domain: 'akamai.com', match: ['akam.net'] },
+	{ name: 'Myra Security', domain: 'myrasecurity.com', match: ['myradns.net'] },
 	{
 		name: 'UltraDNS',
 		domain: 'vercara.com',
