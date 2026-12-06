@@ -186,11 +186,11 @@ importers:
   .:
     dependencies:
       '@zufence/browser':
-        specifier: ^0.0.5
-        version: 0.0.5(react@19.3.1)
+        specifier: ^0.0.6
+        version: 0.0.6(react@19.3.1)
       '@zufence/node':
-        specifier: ^0.0.5
-        version: 0.0.5
+        specifier: ^0.0.6
+        version: 0.0.6
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -2055,16 +2055,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zufence/browser@0.0.5':
-    resolution: {integrity: sha512-vZ0ObD3Ebm9E8t1LHyVPjRQvsY9U6mM6qri+Y+okVf8Iw6vf68FFbYaJkfSQ8cR6vAV4AWap/m2lZjaQD4wh2w==}
+  '@zufence/browser@0.0.6':
+    resolution: {integrity: sha512-Xi+AhrBqXN67+U9gkylbSec2O2b0Ui70o3PWFSw5ttFjE+YZF74slg5SaEqisOXs5bgalsRIddYjNmazvX7UOg==}
     peerDependencies:
       react: '>=18'
     peerDependenciesMeta:
       react:
         optional: true
 
-  '@zufence/node@0.0.5':
-    resolution: {integrity: sha512-pJjjNGY2VpzV5pU1KmEIKDiv92u5crdLPe9YG3GEgJeRFKzaNcrO5vqtSsPanOv9cQJAHMoc+ejmGXNqpLFaiw==}
+  '@zufence/node@0.0.6':
+    resolution: {integrity: sha512-I0er46n6phFD4NJjqRQ8ix9o+GJqgAIUw/nYW8OXQGpWm/ZO0ezOTTtTYLlwTuvDdMJouD+wi583AsO9WEFeyw==}
     engines: {node: '>=20'}
 
   ajv-formats@2.1.1:
@@ -4884,11 +4884,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@zufence/browser@0.0.5(react@19.3.1)':
+  '@zufence/browser@0.0.6(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
-  '@zufence/node@0.0.5': {}
+  '@zufence/node@0.0.6': {}
 
   ajv-formats@2.1.1:
     dependencies:
