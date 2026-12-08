@@ -34,6 +34,7 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 		<ZufenceCaptcha
 			ref={zufenceRef}
 			siteKey={ZUFENCE_SITE_KEY}
+			action="subdomain_scan"
 			onVerify={setCaptchaToken}
 			onExpire={() => setCaptchaToken(null)}
 		/>

@@ -1,6 +1,5 @@
 'use server';
 
-import { Zufence } from '@zufence/node';
 import { headers } from 'next/headers';
 
 import { inspectUserAgent } from '@/lib/bot';
@@ -8,23 +7,33 @@ import { isValidLookupDomain, normalizeDomain } from '@/lib/domain';
 import { consumeToken, ipFromHeaders, sweepBuckets } from '@/lib/rate-limit';
 import { runSubfinder, type SubfinderIncompleteReason } from '@/lib/subdomains';
 import { verifyTurnstile } from '@/lib/turnstile';
+import { checkCaptcha, summarize, zufence } from '@/lib/zufence';
 
-const zufence = process.env.ZUFENCE_SECRET_KEY
-	? new Zufence({
-			secretKey: process.env.ZUFENCE_SECRET_KEY,
-			apiUrl: process.env.ZUFENCE_API_URL,
-			timeoutMs: 3000,
-		})
-	: null;
+const SCAN_ACTION = 'subdomain_scan';
 
-async function verifyCaptcha(token: string | null | undefined, ip: string) {
+async function verifyCaptcha(
+	token: string | null | undefined,
+	ip: string,
+	userAgent: string | null,
+) {
 	if (!zufence) return verifyTurnstile(token, ip);
 	if (!token) return { ok: false };
-	const { valid } = await zufence.verifyCaptcha(token).catch(error => {
-		console.error('Zufence verify failed:', error);
-		return { valid: false };
-	});
-	return { ok: valid };
+	try {
+		const assessment = await zufence.assess({
+			event: SCAN_ACTION,
+			token,
+			ip: ip === 'unknown' ? undefined : ip,
+			userAgent: userAgent ?? undefined,
+		});
+		const check = checkCaptcha(assessment, SCAN_ACTION);
+		if (!check.ok) {
+			console.warn('Zufence rejected subdomain scan:', check.reason, summarize(assessment));
+		}
+		return { ok: check.ok };
+	} catch (error) {
+		console.error('Zufence assess failed:', error);
+		return { ok: false };
+	}
 }
 
 export type SubdomainScanResult =
@@ -63,7 +72,7 @@ export async function scanSubdomains(
 		return { kind: 'rate-limited', retryAfterMs: limit.retryAfterMs };
 	}
 
-	const verification = await verifyCaptcha(captchaToken, ip);
+	const verification = await verifyCaptcha(captchaToken, ip, userAgent);
 	if (!verification.ok) {
 		return { kind: 'captcha-failed' };
 	}

@@ -7,6 +7,7 @@ import type { FC } from 'react';
 import DomainMark from '@/components/lookup/domain-mark';
 import DomainTldNotFound from '@/components/lookup/domain-tld-not-found';
 import ExtensionTip from '@/components/lookup/extension-tip';
+import LookupCheck from '@/components/lookup/lookup-check';
 import LookupTabs from '@/components/lookup/lookup-tabs';
 import ShareButton from '@/components/lookup/share-button';
 import StateNotice from '@/components/lookup/state-notice';
@@ -175,6 +176,7 @@ const LookupLayout: FC<Props> = async ({ children, params }) => {
 				</a>
 			</p>
 			<StarPrompt domain={normalized} />
+			<LookupCheck domain={normalized} />
 		</div>
 	);
 };
