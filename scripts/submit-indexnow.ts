@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const INDEXNOW_KEY_PATH = '/indexnow-key.txt';
 const MAX_URLS_PER_REQUEST = 10_000;
+// Keep in sync with SITEMAP_LIMIT in sitemap-common.xml.
+const COMMON_LIMIT = 100;
 
 const TOOL_SLUGS = ['dns', 'whois', 'rdap', 'subdomains', 'email', 'tls', 'post-quantum'];
 
@@ -23,7 +25,7 @@ function loadCommonLookupUrls(base: string): string[] {
 	const path = resolve(__dirname, '..', 'src', 'data', 'common-domains.json');
 	try {
 		const domains = JSON.parse(readFileSync(path, 'utf8')) as string[];
-		return [...new Set(domains)].map(domain => `${base}/lookup/${domain}`);
+		return [...new Set(domains)].slice(0, COMMON_LIMIT).map(domain => `${base}/lookup/${domain}`);
 	} catch (error) {
 		console.warn('Could not read common-domains.json, skipping common URLs:', error);
 		return [];

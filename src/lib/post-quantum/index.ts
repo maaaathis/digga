@@ -1,7 +1,6 @@
 import 'server-only';
 
 import { headers } from 'next/headers';
-import { cache as requestCache } from 'react';
 
 import { resolvePublicAddress } from '@/lib/net-guard';
 import { runPostQuantumProbe, TlsAlertError } from '@/lib/post-quantum/probe';
@@ -78,11 +77,8 @@ async function scan(host: string): Promise<PostQuantumResult> {
  * Runs the post-quantum TLS probe for `host`. Each scan opens about six short
  * connections to the target, so results are cached per host and fresh scans
  * are rate limited per client IP to keep digga from being used as a scanner.
- * Memoized per request so metadata and page share one result and one token.
  */
-export const getPostQuantumReport = requestCache(async function getPostQuantumReport(
-	host: string,
-): Promise<PostQuantumResult> {
+export async function getPostQuantumReport(host: string): Promise<PostQuantumResult> {
 	const cached = readCache(host);
 	if (cached) return { kind: 'ok', report: cached };
 
@@ -99,4 +95,4 @@ export const getPostQuantumReport = requestCache(async function getPostQuantumRe
 	const promise = scan(host).finally(() => inflight.delete(host));
 	inflight.set(host, promise);
 	return promise;
-});
+}

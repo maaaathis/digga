@@ -6,7 +6,6 @@ import { PostQuantumSummaryCard } from '@/components/lookup/post-quantum-report'
 import TlsReport from '@/components/lookup/tls-report';
 import { Skeleton } from '@/components/ui/skeleton';
 import { isValidLookupDomain, normalizeDomain } from '@/lib/domain';
-import { shouldIndexLookup } from '@/lib/lookup-indexing';
 import { getPostQuantumReport } from '@/lib/post-quantum';
 import { buildMetadata } from '@/lib/seo';
 import { getTlsCertificate } from '@/lib/tls';
@@ -22,7 +21,7 @@ export async function generateMetadata({
 		title: `TLS certificate for ${normalized}`,
 		description: `Live TLS/SSL certificate check for ${normalized}. See the issuer, validity window, expiry countdown, protocol, cipher, SANs, chain, and post-quantum readiness.`,
 		path: `/lookup/${normalized}/tls`,
-		noIndex: !(await shouldIndexLookup(normalized)),
+		noIndex: true,
 		image: `/lookup/${normalized}/opengraph-image`,
 	});
 }
