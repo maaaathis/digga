@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import type { FC } from 'react';
+import { type FC, Suspense } from 'react';
 
+import { PostQuantumSummaryCard } from '@/components/lookup/post-quantum-report';
 import TlsReport from '@/components/lookup/tls-report';
+import { Skeleton } from '@/components/ui/skeleton';
 import { isValidLookupDomain, normalizeDomain } from '@/lib/domain';
 import { shouldIndexLookup } from '@/lib/lookup-indexing';
+import { getPostQuantumReport } from '@/lib/post-quantum';
 import { buildMetadata } from '@/lib/seo';
 import { getTlsCertificate } from '@/lib/tls';
 
@@ -17,12 +20,16 @@ export async function generateMetadata({
 	const normalized = normalizeDomain(decodeURIComponent(domain));
 	return buildMetadata({
 		title: `TLS certificate for ${normalized}`,
-		description: `Live TLS/SSL certificate check for ${normalized}. See the issuer, validity window, expiry countdown, protocol, cipher, SANs, and chain.`,
+		description: `Live TLS/SSL certificate check for ${normalized}. See the issuer, validity window, expiry countdown, protocol, cipher, SANs, chain, and post-quantum readiness.`,
 		path: `/lookup/${normalized}/tls`,
 		noIndex: !(await shouldIndexLookup(normalized)),
 		image: `/lookup/${normalized}/opengraph-image`,
 	});
 }
+
+const PostQuantumSummary: FC<{ domain: string }> = async ({ domain }) => (
+	<PostQuantumSummaryCard domain={domain} result={await getPostQuantumReport(domain)} />
+);
 
 const TlsPage: FC<PageProps<'/lookup/[domain]/tls'>> = async ({ params }) => {
 	const { domain: raw } = await params;
@@ -31,7 +38,17 @@ const TlsPage: FC<PageProps<'/lookup/[domain]/tls'>> = async ({ params }) => {
 
 	const result = await getTlsCertificate(domain);
 
-	return <TlsReport domain={domain} result={result} />;
+	return (
+		<TlsReport
+			domain={domain}
+			result={result}
+			postQuantum={
+				<Suspense fallback={<Skeleton className="h-[86px] w-full rounded-2xl" />}>
+					<PostQuantumSummary domain={domain} />
+				</Suspense>
+			}
+		/>
+	);
 };
 
 export default TlsPage;

@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 type TlsReportProps = {
 	domain: string;
 	result: TlsResult;
+	postQuantum?: ReactNode;
 };
 
 const EXPIRY_WARN_DAYS = 21;
@@ -126,7 +127,7 @@ const Field: FC<{ label: string; children: ReactNode }> = ({ label, children }) 
 	</div>
 );
 
-const TlsReport: FC<TlsReportProps> = ({ domain, result }) => {
+const TlsReport: FC<TlsReportProps> = ({ domain, result, postQuantum }) => {
 	if (result.kind === 'error') {
 		const copy = ERROR_COPY[result.reason];
 		return (
@@ -176,6 +177,8 @@ const TlsReport: FC<TlsReportProps> = ({ domain, result }) => {
 					) : null}
 				</div>
 			</div>
+
+			{postQuantum}
 
 			<div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
 				<Widget variant="section" title="Certificate" icon={<BadgeCheck className="size-3.5" />}>

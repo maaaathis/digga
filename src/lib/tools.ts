@@ -1,6 +1,7 @@
-export type ToolSlug = 'dns' | 'whois' | 'rdap' | 'subdomains' | 'email' | 'tls';
+export type ToolSlug = 'dns' | 'whois' | 'rdap' | 'subdomains' | 'email' | 'tls' | 'post-quantum';
 
-export type ToolIconKey = 'dns' | 'whois' | 'rdap' | 'subdomains' | 'email' | 'tls';
+export type ToolIconKey =
+	'dns' | 'whois' | 'rdap' | 'subdomains' | 'email' | 'tls' | 'post-quantum';
 
 export type Tool = {
 	slug: ToolSlug;
@@ -20,7 +21,7 @@ export type Tool = {
 };
 
 export const TOOLS: Record<ToolSlug, Tool> = {
-	dns: {
+	'dns': {
 		slug: 'dns',
 		lookupSegment: 'dns',
 		iconKey: 'dns',
@@ -112,7 +113,7 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		related: ['whois', 'email', 'tls'],
 	},
 
-	whois: {
+	'whois': {
 		slug: 'whois',
 		lookupSegment: 'whois',
 		iconKey: 'whois',
@@ -199,7 +200,7 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		related: ['rdap', 'dns', 'subdomains'],
 	},
 
-	rdap: {
+	'rdap': {
 		slug: 'rdap',
 		lookupSegment: 'whois',
 		iconKey: 'rdap',
@@ -281,7 +282,7 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		related: ['whois', 'dns', 'email'],
 	},
 
-	subdomains: {
+	'subdomains': {
 		slug: 'subdomains',
 		lookupSegment: 'subdomains',
 		iconKey: 'subdomains',
@@ -363,7 +364,7 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		related: ['dns', 'tls', 'whois'],
 	},
 
-	email: {
+	'email': {
 		slug: 'email',
 		lookupSegment: 'email',
 		iconKey: 'email',
@@ -452,7 +453,7 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		related: ['dns', 'whois', 'tls'],
 	},
 
-	tls: {
+	'tls': {
 		slug: 'tls',
 		lookupSegment: 'tls',
 		iconKey: 'tls',
@@ -531,7 +532,89 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 				a: 'A server can present different certificates depending on the hostname requested through SNI. digga checks the certificate served for the exact name you enter.',
 			},
 		],
-		related: ['dns', 'subdomains', 'email'],
+		related: ['post-quantum', 'dns', 'subdomains'],
+	},
+	'post-quantum': {
+		slug: 'post-quantum',
+		lookupSegment: 'post-quantum',
+		iconKey: 'post-quantum',
+		eyebrow: 'Post-quantum TLS',
+		name: 'Post-Quantum TLS Checker',
+		h1: 'Is your website post-quantum?',
+		title: 'Post-Quantum TLS Checker · ML-KEM & Certificate Readiness',
+		description:
+			'Free post-quantum TLS checker. See whether a domain negotiates X25519MLKEM768, how strong its certificate chain is, and get a readiness grade from A+ to F.',
+		keywords: [
+			'post quantum checker',
+			'post quantum tls',
+			'pqc checker',
+			'ml-kem check',
+			'x25519mlkem768',
+			'quantum safe tls test',
+			'harvest now decrypt later',
+			'p-256 ca distrust',
+		],
+		heroSubtitle:
+			'Run a live TLS 1.3 handshake with a real ML-KEM key share and inspect the certificate chain. See whether recorded traffic stays safe from future quantum computers and what to fix.',
+		bullets: [
+			{
+				title: 'Real ML-KEM handshake',
+				body: 'digga sends a genuine X25519MLKEM768 key share and reads the group the server picks straight from the ServerHello.',
+			},
+			{
+				title: 'Certificate chain strength',
+				body: 'Every key and signature in the chain is parsed, including ML-DSA and SLH-DSA, to find the weakest link.',
+			},
+			{
+				title: 'P-256 CA deadline',
+				body: 'Flags chains through an ECDSA P-256 CA, which Chrome and Apple stop trusting on March 15, 2027.',
+			},
+			{
+				title: 'Grade and fixes',
+				body: 'A score out of 100, a letter grade, and concrete steps ordered by impact.',
+			},
+		],
+		sections: [
+			{
+				heading: 'What does post-quantum TLS mean?',
+				body: 'A large quantum computer could break the elliptic curve key exchange that protects most HTTPS traffic today. Attackers can record encrypted traffic now and decrypt it later. Post-quantum TLS adds ML-KEM, a key exchange standardized by NIST in FIPS 203, usually as the hybrid X25519MLKEM768, so recorded traffic stays private.',
+			},
+			{
+				heading: 'How the check works',
+				body: 'digga opens a raw TLS 1.3 connection on port 443 and offers X25519MLKEM768 alongside classical groups. The server answers with the group it chose. In parallel it tests whether TLS 1.0, 1.1 and static RSA are still accepted and inspects the full certificate chain. Nothing is sent beyond the handshake.',
+			},
+			{
+				heading: 'How the grade is calculated',
+				body: 'Traffic encryption is worth 60 points: 45 for the key exchange group and 15 for the protocol and minimum version. Certificates are worth 40 points: 28 for the weakest key in the chain and 12 for a short lifetime. The rubric follows the open source methodology of ismywebsitepostquantum by Guillermo Rauch.',
+			},
+			{
+				heading: 'What about post-quantum certificates?',
+				body: 'Public certificate authorities do not issue post-quantum certificates yet. Browsers are working on Merkle Tree Certificates instead, so an A is the best grade reachable on the public web today. Enabling ML-KEM key exchange is the step that matters now.',
+			},
+		],
+		faq: [
+			{
+				q: 'Is this post-quantum checker free?',
+				a: 'Yes, completely free with no signup. digga is open source under AGPL 3.0.',
+			},
+			{
+				q: 'How do I enable post-quantum key exchange?',
+				a: 'Most CDNs already support X25519MLKEM768 and often enable it by default. On your own servers, OpenSSL 3.5+, BoringSSL, Go 1.24+ and recent nginx, Caddy and HAProxy builds support it.',
+			},
+			{
+				q: 'Why does my site get no points for X25519?',
+				a: 'X25519 is a strong classical curve, but it is not quantum safe. Traffic protected only by X25519 could be decrypted once a large quantum computer exists.',
+			},
+			{
+				q: 'What is the P-256 CA deadline?',
+				a: 'Chrome and Apple stop trusting certificate authorities with ECDSA P-256 keys on March 15, 2027. Sites whose chain goes through such a CA need a new certificate before then.',
+			},
+			{
+				q: 'Does the check put load on my server?',
+				a: 'No. digga opens a handful of short connections that end after the first server reply, and results are cached for five minutes.',
+			},
+		],
+		related: ['tls', 'dns', 'email'],
 	},
 };
 

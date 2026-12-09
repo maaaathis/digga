@@ -185,12 +185,15 @@ importers:
 
   .:
     dependencies:
+      '@noble/post-quantum':
+        specifier: ^0.8.0
+        version: 0.8.0
       '@zufence/browser':
-        specifier: ^0.0.8
-        version: 0.0.8(react@19.3.1)
+        specifier: ^0.0.10
+        version: 0.0.10(react@19.3.1)
       '@zufence/node':
-        specifier: ^0.0.6
-        version: 0.0.6
+        specifier: ^0.0.7
+        version: 0.0.7
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -792,6 +795,18 @@ packages:
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
+
+  '@noble/curves@2.5.0':
+    resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/post-quantum@0.8.0':
+    resolution: {integrity: sha512-9ce7fJde2iItyW7zUS4GH3d3xhOshmLs9+a7Lv1nKyNELuLs0ylq9+wT6ASuERGjac0wH0MqaNlMcCAJRDYAtw==}
+    engines: {node: '>= 20.19.0'}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -2070,16 +2085,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zufence/browser@0.0.8':
-    resolution: {integrity: sha512-on0+RFhN3U5RzxGL9WnVO4V7wcrnuQk+KmtMtecK+FI7dDwLTrdOwzF2arGy1tTNM0NBod46nZHixxQiIqm/og==}
+  '@zufence/browser@0.0.10':
+    resolution: {integrity: sha512-2qHJFOWtbKWigeK91TeI5lfMjrxQPYvmLQVwptomGmhTxvFGtpTjrPdGKj5RzXe22JgVSOWHgfDv6s4b5+poVg==}
     peerDependencies:
       react: '>=18'
     peerDependenciesMeta:
       react:
         optional: true
 
-  '@zufence/node@0.0.6':
-    resolution: {integrity: sha512-I0er46n6phFD4NJjqRQ8ix9o+GJqgAIUw/nYW8OXQGpWm/ZO0ezOTTtTYLlwTuvDdMJouD+wi583AsO9WEFeyw==}
+  '@zufence/node@0.0.7':
+    resolution: {integrity: sha512-MfKf/iiVnOfsW/IS1B9MAw0M72fCxtSg9HDufyov+OLMB0IpHAbe3ammErs6fMbQUGo5IFqRhhgaaWxUwkzu+g==}
     engines: {node: '>=20'}
 
   ajv-formats@2.1.1:
@@ -3731,6 +3746,17 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.1':
     optional: true
 
+  '@noble/curves@2.5.0':
+    dependencies:
+      '@noble/hashes': 2.5.0
+
+  '@noble/hashes@2.5.0': {}
+
+  '@noble/post-quantum@0.8.0':
+    dependencies:
+      '@noble/curves': 2.5.0
+      '@noble/hashes': 2.5.0
+
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -4901,11 +4927,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@zufence/browser@0.0.8(react@19.3.1)':
+  '@zufence/browser@0.0.10(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
-  '@zufence/node@0.0.6': {}
+  '@zufence/node@0.0.7': {}
 
   ajv-formats@2.1.1:
     dependencies:
