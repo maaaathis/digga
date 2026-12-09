@@ -18,6 +18,7 @@ digga is a free, open source domain and infrastructure research tool. Enter any 
 - Subdomains: passive enumeration from public sources like Certificate Transparency logs. No traffic is sent to the target.
 - IP intelligence: ASN, organization, country, and reverse DNS for every A and AAAA record.
 - Email security: SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and BIMI checks with spoofing-protection analysis.
+- Post-quantum TLS: live TLS 1.3 handshake with an X25519MLKEM768 key share plus certificate chain analysis, scored from A+ to F.
 
 ## Key pages
 
@@ -28,6 +29,7 @@ digga is a free, open source domain and infrastructure research tool. Enter any 
 - [Subdomains](${absoluteUrl('/lookup/{domain}/subdomains')}): passive subdomain discovery.
 - [Email security](${absoluteUrl('/lookup/{domain}/email')}): SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and BIMI posture.
 - [TLS certificate](${absoluteUrl('/lookup/{domain}/tls')}): live certificate issuer, validity window, expiry countdown, protocol, cipher, SANs, and chain.
+- [Post-quantum TLS](${absoluteUrl('/lookup/{domain}/post-quantum')}): ML-KEM key exchange, minimum TLS version, certificate chain strength, P-256 CA deadline, and a readiness grade.
 
 Replace {domain} with any domain name, for example ${absoluteUrl('/lookup/example.com')}.
 
@@ -39,6 +41,7 @@ Replace {domain} with any domain name, for example ${absoluteUrl('/lookup/exampl
 - [Subdomain Finder](${absoluteUrl('/subdomains')}): free passive subdomain discovery from Certificate Transparency logs.
 - [Email Security Check](${absoluteUrl('/email')}): free SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and BIMI analysis.
 - [SSL and TLS Certificate Checker](${absoluteUrl('/tls')}): free certificate issuer, expiry, protocol, cipher, and chain check.
+- [Post-Quantum TLS Checker](${absoluteUrl('/post-quantum')}): free check whether a website negotiates X25519MLKEM768 and how ready its certificates are.
 
 ## Facts
 

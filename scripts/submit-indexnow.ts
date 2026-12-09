@@ -6,7 +6,7 @@ const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const INDEXNOW_KEY_PATH = '/indexnow-key.txt';
 const MAX_URLS_PER_REQUEST = 10_000;
 
-const TOOL_SLUGS = ['dns', 'whois', 'rdap', 'subdomains', 'email', 'tls'];
+const TOOL_SLUGS = ['dns', 'whois', 'rdap', 'subdomains', 'email', 'tls', 'post-quantum'];
 
 function sanitizeForLog(value: string): string {
 	let result = '';
