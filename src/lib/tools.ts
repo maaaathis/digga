@@ -9,6 +9,8 @@ export type Tool = {
 	iconKey: ToolIconKey;
 	eyebrow: string;
 	name: string;
+	shortName: string;
+	summary: string;
 	h1: string;
 	title: string;
 	description: string;
@@ -27,6 +29,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'dns',
 		eyebrow: 'DNS records',
 		name: 'DNS Lookup',
+		shortName: 'DNS',
+		summary:
+			'A, AAAA, MX, NS, TXT, CAA, DNSSEC and more. Switch live between Cloudflare, Google and Alibaba DNS over HTTPS.',
 		h1: 'Free DNS Lookup',
 		title: 'DNS Lookup · A, AAAA, MX, TXT, NS, CAA Records',
 		description:
@@ -119,6 +124,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'whois',
 		eyebrow: 'Registration',
 		name: 'WHOIS Lookup',
+		shortName: 'WHOIS',
+		summary:
+			'Registrar, owner, creation and expiry dates, status flags and nameservers, with RDAP first and WHOIS as fallback.',
 		h1: 'Free WHOIS Lookup',
 		title: 'WHOIS Lookup · Registrar, Owner & Expiry Date',
 		description:
@@ -206,6 +214,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'rdap',
 		eyebrow: 'Registration',
 		name: 'RDAP Lookup',
+		shortName: 'RDAP',
+		summary:
+			'Structured registration data straight from the registry, discovered through the IANA bootstrap registry.',
 		h1: 'Free RDAP Lookup',
 		title: 'RDAP Lookup · Structured Domain Registration Data',
 		description:
@@ -288,6 +299,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'subdomains',
 		eyebrow: 'Discovery',
 		name: 'Subdomain Finder',
+		shortName: 'Subdomains',
+		summary:
+			'Passive subdomain discovery from Certificate Transparency logs and public sources. No traffic hits the target.',
 		h1: 'Free Subdomain Finder',
 		title: 'Subdomain Finder · Discover Subdomains of a Domain',
 		description:
@@ -370,6 +384,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'email',
 		eyebrow: 'Email',
 		name: 'Email Security Check',
+		shortName: 'Email security',
+		summary:
+			'SPF, DKIM, DMARC, MTA-STS, TLS-RPT and BIMI in one view, with the SPF lookup limit checked for you.',
 		h1: 'Free Email Security Check',
 		title: 'Email Security Check · SPF, DKIM, DMARC, BIMI',
 		description:
@@ -459,6 +476,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'tls',
 		eyebrow: 'Certificates',
 		name: 'SSL and TLS Certificate Checker',
+		shortName: 'SSL / TLS',
+		summary:
+			'Issuer, expiry countdown, protocol, cipher, SANs and the full chain from a live handshake.',
 		h1: 'Free SSL and TLS Certificate Checker',
 		title: 'SSL and TLS Certificate Checker · Issuer & Expiry',
 		description:
@@ -540,6 +560,9 @@ export const TOOLS: Record<ToolSlug, Tool> = {
 		iconKey: 'post-quantum',
 		eyebrow: 'Post-quantum TLS',
 		name: 'Post-Quantum TLS Checker',
+		shortName: 'Post-quantum',
+		summary:
+			'Does the site negotiate ML-KEM? A live handshake, certificate chain analysis and a grade from A+ to F.',
 		h1: 'Is your website post-quantum?',
 		title: 'Post-Quantum TLS Checker · ML-KEM & Certificate Readiness',
 		description:

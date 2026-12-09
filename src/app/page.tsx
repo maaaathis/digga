@@ -1,8 +1,9 @@
-import { Activity, Database, Globe2, Layers, MailCheck, ScrollText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { FC, ReactNode } from 'react';
+import type { FC } from 'react';
 
+import GithubIcon from '@/components/brand/github-icon';
 import LogoMark from '@/components/brand/logo';
 import BookmarkletLink from '@/components/install/bookmarklet-link';
 import ExtensionLink from '@/components/install/extension-link';
@@ -20,52 +21,6 @@ export const metadata: Metadata = buildMetadata({
 	description: SITE_DESCRIPTION,
 	path: '/',
 });
-
-type Feature = {
-	number: string;
-	icon: ReactNode;
-	title: string;
-	body: string;
-};
-
-const FEATURES: Feature[] = [
-	{
-		number: '01',
-		icon: <Globe2 className="size-4" />,
-		title: 'DNS, every type',
-		body: 'A, AAAA, MX, NS, TXT, CAA, DNSKEY, DS, SOA, SRV, PTR, NAPTR, CNAME. Switch live between Cloudflare, Google, and Alibaba DoH.',
-	},
-	{
-		number: '02',
-		icon: <ScrollText className="size-4" />,
-		title: 'RDAP first, WHOIS fallback',
-		body: 'Structured registration data through RDAP, with raw WHOIS as a graceful fallback when the registry has not caught up.',
-	},
-	{
-		number: '03',
-		icon: <Layers className="size-4" />,
-		title: 'Subdomain discovery',
-		body: 'Passive enumeration from public sources. Triggered on demand, results streamed back to your browser as they land.',
-	},
-	{
-		number: '04',
-		icon: <Database className="size-4" />,
-		title: 'IP, ASN, owner',
-		body: 'Every A and AAAA record annotated with the responsible network. Click through for the full geolocation picture.',
-	},
-	{
-		number: '05',
-		icon: <MailCheck className="size-4" />,
-		title: 'Email authentication',
-		body: 'SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and BIMI in one view. See how well a domain resists spoofing, with the SPF lookup limit checked for you.',
-	},
-	{
-		number: '06',
-		icon: <Activity className="size-4" />,
-		title: 'Free, always',
-		body: 'Open source under AGPL 3.0. No accounts, no paywalls, no creepy tracking. Just type and dig.',
-	},
-];
 
 type Concept = {
 	term: string;
@@ -193,7 +148,7 @@ const softwareSchema = {
 	'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
 	'url': absoluteUrl('/'),
 	'description': SITE_DESCRIPTION,
-	'featureList': FEATURES.map(feature => feature.title),
+	'featureList': TOOL_LIST.map(tool => tool.name),
 };
 
 const howToSchema = {
@@ -249,7 +204,8 @@ const Home: FC = () => (
 			</h1>
 
 			<p className="text-muted-foreground text-balance mt-4 max-w-xl text-base md:text-lg">
-				DNS, RDAP, WHOIS, subdomains. One search, every angle. Free for everyone.
+				DNS, WHOIS, subdomains, email security, TLS and post-quantum readiness. One search, every
+				angle. Free for everyone.
 			</p>
 
 			<div className="mt-8 w-full max-w-2xl">
@@ -270,68 +226,84 @@ const Home: FC = () => (
 				))}
 			</div>
 
+			<nav
+				aria-label="Tools"
+				className="mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2"
+			>
+				{TOOL_LIST.map(tool => (
+					<Link
+						key={tool.slug}
+						href={`/${tool.slug}`}
+						title={tool.name}
+						className="ring-border/60 bg-card/50 hover:bg-card text-foreground inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium ring-1 transition-colors"
+					>
+						<ToolIcon iconKey={tool.iconKey} className="text-muted-foreground size-4" />
+						{tool.shortName}
+					</Link>
+				))}
+			</nav>
+
 			<ExtensionPromo />
 		</section>
 
-		<section id="features" className="mx-auto w-full max-w-6xl px-5 pt-8 pb-16">
-			<div className="mb-12 flex items-end justify-between gap-6">
-				<div>
-					<p className="text-muted-foreground text-xs tracking-wider uppercase">What is inside</p>
-					<h2 className="text-foreground mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
-						Six tools, one shortcut.
-					</h2>
-				</div>
+		<section id="tools" className="mx-auto w-full max-w-6xl px-5 pt-8 pb-16">
+			<div className="mb-10 flex items-end justify-between gap-6">
+				<h2 className="text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+					Free domain tools, each with its own page.
+				</h2>
 				<p className="text-muted-foreground hidden max-w-sm text-sm sm:block">
 					Built for debugging deploys, triaging incidents, and the curious.
 				</p>
 			</div>
 
-			<ul className="border-border/60 grid grid-cols-1 overflow-hidden rounded-3xl border md:grid-cols-2 lg:grid-cols-3">
-				{FEATURES.map(feature => (
-					<li
-						key={feature.title}
-						className="group border-border/60 bg-card/50 hover:bg-card relative flex flex-col gap-4 border-b border-r p-6 transition-colors last:border-b-0 md:[&:nth-child(2n)]:border-r-0 md:[&:nth-last-child(-n+2)]:border-b-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-last-child(-n+3)]:border-b-0"
-					>
-						<span className="text-muted-foreground/50 absolute top-5 right-5 font-mono text-[11px] tabular-nums">
-							{feature.number}
-						</span>
-						<div className="ring-border/60 bg-background text-foreground inline-flex size-9 items-center justify-center rounded-xl ring-1">
-							{feature.icon}
-						</div>
-						<div>
-							<h3 className="text-foreground text-base font-semibold">{feature.title}</h3>
-							<p className="text-muted-foreground mt-2 text-sm leading-relaxed">{feature.body}</p>
-						</div>
-					</li>
-				))}
-			</ul>
-		</section>
-
-		<section id="tools" className="mx-auto w-full max-w-6xl px-5 pt-8 pb-16">
-			<div className="mb-10">
-				<p className="text-muted-foreground text-xs tracking-wider uppercase">Explore each tool</p>
-				<h2 className="text-foreground mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
-					A dedicated page for every lookup.
-				</h2>
-			</div>
-
-			<ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			<ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{TOOL_LIST.map(tool => (
 					<li key={tool.slug}>
 						<Link
 							href={`/${tool.slug}`}
-							className="group border-border/60 bg-card/50 hover:bg-card flex h-full flex-col gap-3 rounded-2xl border p-6 transition-colors"
+							className="group border-border/60 bg-card/50 hover:bg-card flex h-full flex-col gap-4 rounded-2xl border p-6 transition-colors"
 						>
-							<div className="flex items-center gap-3">
+							<div className="flex items-center justify-between gap-3">
 								<span className="ring-border/60 bg-background text-foreground inline-flex size-9 items-center justify-center rounded-xl ring-1">
 									<ToolIcon iconKey={tool.iconKey} className="size-4" />
 								</span>
-								<h3 className="text-foreground text-base font-semibold">{tool.name}</h3>
+								<ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 							</div>
-							<p className="text-muted-foreground text-sm leading-relaxed">{tool.description}</p>
+							<div>
+								<h3 className="text-foreground flex items-center gap-2 text-base font-semibold">
+									{tool.name}
+									{tool.slug === 'post-quantum' ? (
+										<span className="bg-foreground text-background rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase">
+											New
+										</span>
+									) : null}
+								</h3>
+								<p className="text-muted-foreground mt-2 text-sm leading-relaxed">{tool.summary}</p>
+							</div>
 						</Link>
 					</li>
 				))}
+				<li>
+					<a
+						href="https://github.com/maaaathis/digga"
+						target="_blank"
+						rel="noreferrer noopener"
+						className="group border-border/60 hover:bg-card/50 flex h-full flex-col gap-4 rounded-2xl border border-dashed p-6 transition-colors"
+					>
+						<div className="flex items-center justify-between gap-3">
+							<span className="ring-border/60 bg-background text-foreground inline-flex size-9 items-center justify-center rounded-xl ring-1">
+								<GithubIcon className="size-4" />
+							</span>
+							<ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+						</div>
+						<div>
+							<h3 className="text-foreground text-base font-semibold">Free and open source</h3>
+							<p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+								AGPL 3.0. No accounts, no paywalls, no creepy tracking. Just type and dig.
+							</p>
+						</div>
+					</a>
+				</li>
 			</ul>
 		</section>
 
