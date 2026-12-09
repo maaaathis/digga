@@ -107,6 +107,7 @@ const PROVIDERS: ProviderRule[] = [
 		match: ['arubadns.net', 'arubadns.cz', 'arubadns.com', 'technorail.com'],
 	},
 	{ name: 'InternetX', domain: 'internetx.com', match: ['ns14.net', 'ns15.net'] },
+	{ name: 'Schlund Technologies', domain: 'schlund.de', match: ['schlundtech.de'] },
 	{
 		name: 'INWX',
 		domain: 'inwx.com',
