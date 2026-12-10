@@ -6,7 +6,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 const COUNT_KEY = 'digga:lookupCount';
 const STARRED_KEY = 'digga:starReminder.starred';
 const DISMISSED_KEY = 'digga:starReminder.lastDismissed';
-const THRESHOLD = 4;
+const THRESHOLD = 3;
 const COOLDOWN = 7 * 24 * 60 * 60 * 1000;
 
 const StarDialog = dynamic(() => import('@/components/star-dialog'), { ssr: false });

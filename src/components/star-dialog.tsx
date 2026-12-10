@@ -34,8 +34,8 @@ const StarDialog: FC<StarDialogProps> = ({ domain }) => {
 	const [canSkip, setCanSkip] = useState(false);
 	const starRef = useRef<ComponentRef<'button'>>(null);
 
-	const hasStargazers = Boolean(data && data.recentStargazers.length > 0);
-	const open = hasStargazers && !dismissed;
+	const hasStars = Boolean(data && data.totalStars > 0);
+	const open = hasStars && !dismissed;
 
 	useEffect(() => {
 		if (!open) return;
@@ -76,26 +76,28 @@ const StarDialog: FC<StarDialogProps> = ({ domain }) => {
 				}}
 			>
 				<div className="flex flex-col items-center gap-4 text-center">
-					<div className="flex -space-x-2">
-						{stargazers.map((user, index) => (
-							// eslint-disable-next-line @next/next/no-img-element
-							<img
-								key={user.name}
-								src={user.avatarUrl}
-								alt={`${user.name} on GitHub`}
-								width={36}
-								height={36}
-								referrerPolicy="no-referrer"
-								className="avatar-float border-popover bg-muted size-9 rounded-full border-2"
-								style={{ animationDelay: `-${index * 0.4}s` }}
-							/>
-						))}
-						{overflow > 0 ? (
-							<span className="border-popover bg-muted text-muted-foreground inline-flex size-9 items-center justify-center rounded-full border-2 text-[11px] font-semibold tabular-nums">
-								+{compactNumber(overflow)}
-							</span>
-						) : null}
-					</div>
+					{stargazers.length > 0 ? (
+						<div className="flex -space-x-2">
+							{stargazers.map((user, index) => (
+								// eslint-disable-next-line @next/next/no-img-element
+								<img
+									key={user.name}
+									src={user.avatarUrl}
+									alt={`${user.name} on GitHub`}
+									width={36}
+									height={36}
+									referrerPolicy="no-referrer"
+									className="avatar-float border-popover bg-muted size-9 rounded-full border-2"
+									style={{ animationDelay: `-${index * 0.4}s` }}
+								/>
+							))}
+							{overflow > 0 ? (
+								<span className="border-popover bg-muted text-muted-foreground inline-flex size-9 items-center justify-center rounded-full border-2 text-[11px] font-semibold tabular-nums">
+									+{compactNumber(overflow)}
+								</span>
+							) : null}
+						</div>
+					) : null}
 
 					<div className="space-y-1.5">
 						<AlertDialogTitle>Find digga useful?</AlertDialogTitle>
