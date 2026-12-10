@@ -189,8 +189,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0
       '@zufence/browser':
-        specifier: ^0.0.10
-        version: 0.0.10(react@19.3.1)
+        specifier: ^0.0.11
+        version: 0.0.11(react@19.3.1)
       '@zufence/node':
         specifier: ^0.0.7
         version: 0.0.7
@@ -2085,8 +2085,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zufence/browser@0.0.10':
-    resolution: {integrity: sha512-2qHJFOWtbKWigeK91TeI5lfMjrxQPYvmLQVwptomGmhTxvFGtpTjrPdGKj5RzXe22JgVSOWHgfDv6s4b5+poVg==}
+  '@zufence/browser@0.0.11':
+    resolution: {integrity: sha512-xvZLzciT6QvINVHuwVSmSCHjbQpj2KN4PBYRbOu9GAgIg4BcLOABIIGIJOo2FKYUgFZ82iMoLBARfZm7R8g9GQ==}
     peerDependencies:
       react: '>=18'
     peerDependenciesMeta:
@@ -4927,7 +4927,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@zufence/browser@0.0.10(react@19.3.1)':
+  '@zufence/browser@0.0.11(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 

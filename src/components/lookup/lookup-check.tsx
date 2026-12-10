@@ -17,10 +17,6 @@ function getClient(siteKey: string) {
 	return client;
 }
 
-/**
- * Solves the captcha in the background for every lookup and reports it.
- * Never blocks, never prompts: the result is only monitored in Zufence.
- */
 const LookupCheck: FC<{ domain: string }> = ({ domain }) => {
 	useEffect(() => {
 		if (!ZUFENCE_SITE_KEY) return;
@@ -28,7 +24,7 @@ const LookupCheck: FC<{ domain: string }> = ({ domain }) => {
 
 		const run = async () => {
 			const result = await getClient(ZUFENCE_SITE_KEY)
-				.getToken({ action: 'lookup', hold: false })
+				.getToken({ action: 'lookup' })
 				.catch(() => null);
 			if (cancelled) return;
 			const token = result && 'token' in result ? result.token : null;

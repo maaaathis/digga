@@ -20,7 +20,7 @@
 	"packageManager": "pnpm@12.28.0",
 	"dependencies": {
 		"@noble/post-quantum": "^0.8.0",
-		"@zufence/browser": "^0.0.10",
+		"@zufence/browser": "^0.0.11",
 		"@zufence/node": "^0.0.7",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
