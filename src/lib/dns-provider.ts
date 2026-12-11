@@ -53,6 +53,7 @@ const PROVIDERS: ProviderRule[] = [
 		],
 	},
 	{ name: 'Gandi', domain: 'gandi.net', match: ['gandi.net'] },
+	{ name: 'DigiCert DNS', domain: 'digicert.com', match: ['digicertdns.com', 'digicertdns.net'] },
 	{ name: 'Porkbun', domain: 'porkbun.com', match: ['porkbun.com'] },
 	{ name: 'deSEC', domain: 'desec.io', match: ['desec.io', 'desec.org'] },
 	{ name: 'ClouDNS', domain: 'cloudns.net', match: ['cloudns.net'] },
