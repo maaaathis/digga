@@ -330,17 +330,26 @@ async function checkDmarc(domain: string, signal?: AbortSignal): Promise<EmailCh
 		});
 	}
 
-	if (tags['rua']) {
+	const hasRua = Boolean(tags['rua']);
+	const hasRuf = Boolean(tags['ruf']);
+
+	if (hasRua) {
 		findings.push({ level: 'pass', message: 'Aggregate reports (rua) are configured.' });
-	} else {
+	}
+	if (hasRuf) {
+		findings.push({ level: 'pass', message: 'Forensic reports (ruf) are configured.' });
+	}
+	if (!hasRua && !hasRuf) {
 		if (status === 'pass') status = 'warn';
 		findings.push({
 			level: 'warn',
-			message: 'No rua address: you receive no aggregate reports to monitor abuse.',
+			message: 'No rua or ruf address: you receive no DMARC reports to monitor abuse.',
 		});
 	}
 
 	const details: CheckDetail[] = [{ label: 'Policy', value: `p=${policy}` }];
+	if (hasRua) details.push({ label: 'Aggregate reports', value: tags['rua'] });
+	if (hasRuf) details.push({ label: 'Forensic reports', value: tags['ruf'] });
 	if (subPolicy) details.push({ label: 'Subdomains', value: `sp=${subPolicy}` });
 	if (Number.isFinite(pct)) details.push({ label: 'Coverage', value: `${pct}%` });
 
