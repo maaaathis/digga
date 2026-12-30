@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertTriangle, Layers, Loader2, Play, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Layers, Loader2, Play, SearchX, ShieldCheck } from 'lucide-react';
 import { type FC, useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { ZufenceCaptcha, type ZufenceCaptchaHandle } from '@zufence/browser/react';
@@ -67,7 +67,7 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 			}
 			if (next.kind === 'ok' && next.incomplete && next.subdomains.length > 0) {
 				toast.warning(`Found ${next.subdomains.length} subdomains, results are incomplete`);
-			} else if (next.kind === 'ok') {
+			} else if (next.kind === 'ok' && next.subdomains.length > 0) {
 				toast.success(`Found ${next.subdomains.length} subdomains`);
 			} else if (next.kind === 'rate-limited') {
 				toast.error('Slow down a bit. Try again in a minute.');
@@ -82,6 +82,7 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 	};
 
 	const hasResults = result?.kind === 'ok' && result.subdomains.length > 0;
+	const isEmpty = result?.kind === 'ok' && result.subdomains.length === 0;
 	const errorMessage = result ? errorTextFor(result) : null;
 
 	if (hasResults && result?.kind === 'ok') {
@@ -124,33 +125,49 @@ const SubdomainScanner: FC<SubdomainScannerProps> = ({ domain, tld }) => {
 	return (
 		<StateNotice
 			tone="neutral"
-			icon={<Layers className="size-9" />}
-			title="Discover subdomains"
-			description="Passive enumeration from public sources. No active probes hit the target, results come from public records only."
+			icon={isEmpty ? <SearchX className="size-9" /> : <Layers className="size-9" />}
+			title={
+				<span aria-live="polite">{isEmpty ? 'No subdomains found' : 'Discover subdomains'}</span>
+			}
+			description={
+				isEmpty ? (
+					<>
+						Our public sources have no records of subdomains for{' '}
+						<span className="text-foreground font-mono wrap-break-word">{domain}</span>. Some may
+						still exist.
+					</>
+				) : (
+					'Passive enumeration from public sources. No active probes hit the target, results come from public records only.'
+				)
+			}
 		>
-			<Button
-				onClick={onScan}
-				disabled={pending}
-				size="lg"
-				className="h-12 px-7 text-base font-semibold"
-			>
-				{pending ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
-				Run scan
-			</Button>
+			{isEmpty ? null : (
+				<>
+					<Button
+						onClick={onScan}
+						disabled={pending}
+						size="lg"
+						className="h-12 px-7 text-base font-semibold"
+					>
+						{pending ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
+						Run scan
+					</Button>
 
-			{captcha ? (
-				<div className="flex flex-col items-center gap-2">
-					{captcha}
-					<p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-						<ShieldCheck className="size-3.5" />A quick human check keeps the scanner free for
-						everyone.
-					</p>
-				</div>
-			) : null}
+					{captcha ? (
+						<div className="flex flex-col items-center gap-2">
+							{captcha}
+							<p className="text-muted-foreground flex items-center gap-1.5 text-xs">
+								<ShieldCheck className="size-3.5" />A quick human check keeps the scanner free for
+								everyone.
+							</p>
+						</div>
+					) : null}
 
-			{errorMessage ? (
-				<p className="text-destructive mt-2 max-w-sm text-sm">{errorMessage}</p>
-			) : null}
+					{errorMessage ? (
+						<p className="text-destructive mt-2 max-w-sm text-sm">{errorMessage}</p>
+					) : null}
+				</>
+			)}
 		</StateNotice>
 	);
 };
